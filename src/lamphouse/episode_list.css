@@ -1,0 +1,137 @@
+/* --- Episode and song lists ------------------------------------------------ */
+.listItem {
+    position: relative;
+    isolation: isolate;
+    border-radius: 12px;
+}
+
+.listItem-border {
+    border-width: 0;
+}
+
+.listItem:hover,
+.listItem:focus {
+    background-color: var(--fill);
+}
+
+.listItem .listItemBodyText:first-child {
+    font-weight: 700;
+}
+
+.listItemMediaInfo,
+.listItem-overview {
+    color: var(--ink-dim);
+}
+
+.listItemButton {
+    border-radius: 10px;
+}
+
+.listItemImage {
+    border-radius: 8px;
+}
+
+.listItemProgressBar {
+    border-radius: 0 0 8px 8px;
+}
+
+.listItemImageButton,
+.listItemImageButton:hover {
+    width: 3.7rem;
+    height: 3.7rem;
+    padding: 0;
+    border-radius: 14px;
+    background: var(--screen-lamp);
+    color: #0a0c11;
+    font-size: 1.35rem;
+    box-shadow: 0 0 40px -4px var(--screen-lamp);
+}
+
+.listItemImageButton:hover {
+    transform: scale(1.08);
+}
+
+.listItemImageButton-icon {
+    padding: 0;
+}
+
+/* Episodes */
+.listItem-largeImage {
+    padding: 0.95rem !important;
+}
+
+.layout-desktop .listItem-largeImage {
+    margin: 0 -0.95rem 0.35rem;
+}
+
+.layout-desktop .listItemImage-large {
+    width: clamp(11rem, 18.5vw, 18rem);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline-end: 0.9rem !important;
+}
+
+.listItem-largeImage .listItemBodyText:first-child {
+    font-family: Lamphouse, "Arial Narrow", "Noto Sans", sans-serif;
+    font-size: 1.85rem;
+    line-height: 1.1;
+}
+
+.listItem-largeImage .listItem-overview {
+    margin-top: 0.4rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 68ch;
+    color: rgb(var(--ink-rgb) / 0.86);
+}
+
+/* Point at an episode and its row fills with the color of its own still */
+.listItem-largeImage .listItemImage::before {
+    content: "";
+    position: absolute;
+    left: -8rem;
+    top: -9rem;
+    width: 100vw;
+    height: 30rem;
+    z-index: -1;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    filter: var(--row-filter);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+}
+
+.layout-mobile .listItemImage-large {
+    width: 34vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.layout-mobile .listItemImageButton {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .listItem-largeImage:hover {
+        background: none;
+    }
+
+    .listItem-largeImage:hover .listItemImage::before {
+        opacity: 0.9;
+    }
+
+    .listItem-largeImage .listItemImageButton {
+        opacity: 0;
+    }
+
+    .listItem-largeImage:hover .listItemImageButton,
+    .listItem-largeImage .listItemImageButton:focus-visible {
+        opacity: 1;
+    }
+}

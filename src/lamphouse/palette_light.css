@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Lamphouse Light
+   The same theme with the house lights up.
+
+   Copyright (c) 2026 NullAngst. MIT License:
+   https://github.com/NullAngst/Jellyfin_Themes/blob/main/LICENSE
+   The heading font at the end has its own license, noted there.
+
+   LAMP COLOR
+   The lamp is the one accent color: progress bars, the Play button, whatever
+   is selected. To change it, edit the --lamp-rgb line below. Pick one of:
+
+     var(--xenon)     near black, the daylight version of cool white
+     var(--tungsten)  burnt orange
+     var(--mercury)   deep green
+     var(--neon)      brick red
+
+   Or put in your own red, green and blue numbers. Keep it dark enough that
+   white text on it is easy to read.
+   ========================================================================== */
+:root,
+:root[data-theme] {
+    --xenon: 24 29 38;
+    --tungsten: 156 82 4;
+    --mercury: 5 104 84;
+    --neon: 184 50 24;
+
+    --lamp-rgb: var(--xenon);
+    --on-lamp: #fff;
+    --lamp-hover: color-mix(in srgb, rgb(var(--lamp-rgb)) 82%, #fff);
+    /* The player stays dark in both versions, and a dark lamp would vanish
+       on it, so this is the same color lifted most of the way to white. */
+    --screen-lamp: color-mix(in srgb, rgb(var(--lamp-rgb)) 9%, #fff);
+
+    /* The room */
+    --house-rgb: 238 240 243;
+    /* The sign-in page. A shade darker, or a white beam would not show. */
+    --booth-rgb: 201 207 217;
+    --ink-rgb: 19 23 30;
+    --panel: rgb(255 255 255 / 0.68);
+    --panel-solid: #fbfcfd;
+    --fill: rgb(16 22 32 / 0.08);
+    --fill-hover: rgb(16 22 32 / 0.15);
+    --well: rgb(255 255 255 / 0.72);
+    --line: rgb(16 22 32 / 0.13);
+    --line-strong: rgb(16 22 32 / 0.46);
+    --danger: #b3261e;
+    --on-danger: #fff;
+    --panel-shadow: 0 12px 36px rgb(20 28 42 / 0.16);
+
+    /* How the artwork lights the room */
+    --light-filter: blur(64px) saturate(1.7) brightness(1.35);
+    --light-strength: 0.4;
+    --glow-filter: blur(26px) saturate(1.8);
+    --glow-strength: 0.7;
+    --tile-filter: blur(20px) saturate(1.5) brightness(0.9);
+    --tile-filter-hover: blur(20px) saturate(1.7) brightness(1.12);
+    --row-filter: blur(46px) saturate(1.6) brightness(1.5) opacity(0.32);
+    /* How strongly the banner is shaded behind the bar and behind the title */
+    --banner-top: 0.92;
+    --banner-side: 0.86;
+    --dimmed: 0.45;
+
+    color-scheme: light;
+}

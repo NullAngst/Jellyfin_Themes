@@ -1,0 +1,84 @@
+/* --- Now playing bar for music --------------------------------------------- */
+.appfooter {
+    background: none;
+    color: var(--ink);
+}
+
+.nowPlayingBar {
+    border-radius: 16px;
+    background: var(--panel);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px var(--line), var(--panel-shadow);
+}
+
+.layout-desktop .nowPlayingBar {
+    margin: 0 1.6rem 1.3rem;
+}
+
+.layout-mobile .nowPlayingBar {
+    margin: 0 0.5rem 0.5rem;
+}
+
+/* Hidden means below the edge of the window, so the margin counts too */
+.nowPlayingBar-hidden {
+    transform: translate3d(0, calc(100% + 2rem), 0);
+}
+
+.nowPlayingBarTop {
+    height: 4.9rem;
+}
+
+.nowPlayingBar .nowPlayingImage {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-inline-start: 0.7rem;
+    border-radius: 7px;
+    background-size: cover;
+}
+
+.nowPlayingBarText {
+    padding-inline-start: 0.5rem;
+    font-weight: 700;
+}
+
+.nowPlayingBarSecondaryText {
+    font-weight: 400;
+}
+
+.nowPlayingBarPositionContainer {
+    top: -0.625em;
+    margin: 0 0.9rem;
+}
+
+.nowPlayingBarPositionContainer .mdl-slider-background-flex {
+    height: 4px;
+    margin-top: -2px;
+}
+
+.nowPlayingBarPositionSlider::-webkit-slider-thumb {
+    width: 0.5rem !important;
+    height: 1.2rem !important;
+}
+
+.nowPlayingBar .mediaButton {
+    margin: 0 0.1rem;
+    border-radius: 10px;
+    color: var(--ink-dim);
+}
+
+.nowPlayingBar .mediaButton:hover:not(:disabled) {
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.nowPlayingBarCenter .playPauseButton,
+.nowPlayingBarCenter .playPauseButton:hover:not(:disabled) {
+    background: var(--lamp);
+    color: var(--on-lamp);
+}
+
+.nowPlayingBarCurrentTime {
+    font-size: 0.92rem;
+    color: var(--ink-dim);
+}

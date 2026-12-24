@@ -1,0 +1,84 @@
+/* --- Library toolbar and letter picker ------------------------------------ */
+.layout-desktop .MuiAppBar-root .MuiToolbar-root + .MuiToolbar-root {
+    margin-top: 0.3rem;
+    padding-top: 0.3rem;
+    border-top: 1px solid var(--line);
+}
+
+.MuiToolbar-root .MuiTypography-h2 {
+    font-size: 2.3rem;
+}
+
+.MuiToolbar-root .MuiChip-root {
+    height: 1.7rem;
+    border-radius: 7px;
+    background: var(--fill);
+    font-weight: 700;
+}
+
+.MuiToolbar-root .MuiButtonGroup-root {
+    box-shadow: none;
+    gap: 4px;
+}
+
+.MuiToolbar-root .MuiButtonGroup-root .MuiButton-root {
+    min-width: 2.8rem;
+    height: 2.7rem;
+    border: 0;
+    border-radius: 10px;
+}
+
+.MuiToolbar-root .MuiButtonGroup-text .MuiButton-root {
+    color: var(--ink-dim);
+}
+
+.MuiToolbar-root .MuiButtonGroup-text .MuiButton-root:hover {
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.MuiToolbar-root .MuiButtonGroup-text .Mui-disabled {
+    opacity: 0.4;
+}
+
+.MuiToolbar-root .MuiButtonGroup-contained .MuiButton-root {
+    font-weight: 700;
+}
+
+.MuiToolbar-root .MuiButtonGroup-contained .MuiButtonGroup-firstButton {
+    box-shadow: 0 0 34px -8px var(--lamp);
+}
+
+/* Shuffle sits next to Play All and is the quieter of the two */
+.MuiToolbar-root .MuiButtonGroup-contained .MuiButtonGroup-lastButton:not(.MuiButtonGroup-firstButton),
+.MuiToolbar-root .MuiButtonGroup-contained .MuiButtonGroup-middleButton {
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.MuiToolbar-root .MuiButtonGroup-contained .MuiButtonGroup-lastButton:not(.MuiButtonGroup-firstButton):hover,
+.MuiToolbar-root .MuiButtonGroup-contained .MuiButtonGroup-middleButton:hover {
+    background: var(--fill-hover);
+}
+
+.alphaPicker-fixed-right .MuiPaper-root {
+    background: none;
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root {
+    border-radius: 7px !important;
+    font-weight: 700;
+    color: var(--ink-dim);
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root:hover {
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected,
+.alphaPickerButton-selected {
+    background: var(--lamp);
+    color: var(--on-lamp);
+    box-shadow: 0 0 22px -4px var(--lamp);
+}

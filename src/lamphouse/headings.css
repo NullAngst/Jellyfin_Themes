@@ -1,0 +1,80 @@
+/* --- Headings -------------------------------------------------------------
+   The font is built in at the end of the file. Narrow letters let a long
+   title be big without taking four lines. */
+.sectionTitle,
+.itemName,
+.parentName,
+.osdHeader .MuiTypography-root,
+.MuiToolbar-root .MuiTypography-h2,
+.page h2.MuiTypography-root,
+.formDialogHeaderTitle,
+.actionSheetTitle,
+.dialog h1,
+.dialog h2,
+.dialog h3 {
+    font-family: Lamphouse, "Arial Narrow", "Noto Sans", sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.004em;
+}
+
+.sectionTitle {
+    color: var(--ink);
+    font-size: 2.15rem;
+}
+
+.itemName {
+    color: var(--ink);
+}
+
+.sectionTitleTextButton {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+}
+
+.sectionTitleTextButton > .sectionTitle {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.sectionTitleTextButton > .material-icons {
+    font-size: 1.9rem;
+    margin: 0;
+}
+
+/* Keeps headings above the light and glow, which are painted behind the cards
+   but still on top of plain text. */
+.sectionTitle,
+.sectionTitleContainer,
+.emby-scrollbuttons {
+    position: relative;
+    z-index: 2;
+}
+
+.emby-scrollbuttons {
+    position: absolute;
+    gap: 6px;
+    padding-top: 0;
+}
+
+.emby-scrollbuttons-button {
+    width: 2.7rem;
+    height: 2.7rem;
+    margin: 0;
+    padding: 0;
+    border-radius: 10px;
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.emby-scrollbuttons-button > .material-icons {
+    font-size: 1.6rem;
+}
+
+@media (hover: hover) {
+    .emby-scrollbuttons-button:hover:not(:disabled) {
+        background: var(--fill-hover);
+        color: var(--ink);
+    }
+}

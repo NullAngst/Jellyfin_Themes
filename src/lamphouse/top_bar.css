@@ -1,0 +1,131 @@
+/* --- Top bar --------------------------------------------------------------
+   Clear at the top of a page, glass once you scroll or when a library's own
+   toolbar is inside it. */
+.layout-desktop .MuiAppBar-root {
+    left: 1.6rem;
+    right: 1.6rem;
+    top: 0.8rem;
+    width: auto;
+    padding: 0.3rem 0;
+    border-radius: 14px;
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+    transition: background-color 0.25s, box-shadow 0.25s;
+}
+
+.layout-desktop .MuiAppBar-colorDefault,
+.layout-desktop .MuiAppBar-root:has(.MuiToolbar-root + .MuiToolbar-root) {
+    background: var(--panel);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px var(--line), var(--panel-shadow);
+}
+
+/* Jellyfin measures the bar without its margins, so the gap is added here */
+.layout-desktop .MuiAppBar-root + div[aria-hidden="true"] {
+    box-sizing: content-box;
+    padding-top: 1.9rem;
+}
+
+.layout-desktop .MuiAppBar-root .MuiToolbar-root {
+    padding-left: 0.8rem;
+    padding-right: 0.6rem;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text {
+    position: relative;
+    height: 2.9rem;
+    padding: 0 0.85rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-dim);
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-sizeLarge {
+    font-size: 1.08rem;
+    color: var(--ink);
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-text:hover {
+    color: var(--ink);
+    background: none;
+}
+
+/* Text only, apart from the server button and its logo */
+.MuiAppBar-root .MuiStack-root > .MuiButton-sizeMedium > .MuiButton-startIcon {
+    display: none;
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-colorPrimary {
+    color: var(--ink);
+}
+
+.MuiAppBar-root .MuiStack-root > .MuiButton-colorPrimary::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--lamp);
+    box-shadow: 0 0 14px 2px rgb(var(--lamp-rgb) / 0.8);
+}
+
+.MuiAppBar-root .MuiIconButton-root {
+    width: 2.95rem;
+    height: 2.95rem;
+    padding: 0;
+    border-radius: 10px;
+    color: var(--ink-dim);
+}
+
+.MuiAppBar-root .MuiIconButton-root:hover {
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.MuiAppBar-root .MuiAvatar-root {
+    width: 1.9rem;
+    height: 1.9rem;
+    background-color: var(--lamp);
+    color: var(--on-lamp);
+}
+
+/* Phone menu */
+.MuiDrawer-paper {
+    margin: 0.5rem;
+    height: calc(100% - 1rem);
+    border-radius: 18px;
+    background: var(--panel-solid);
+    box-shadow: inset 0 0 0 1px var(--line), var(--panel-shadow);
+}
+
+.MuiDrawer-paper .MuiList-root {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root {
+    min-height: 3.2rem;
+    border-radius: 10px;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected {
+    background: var(--lamp);
+    color: var(--on-lamp);
+    box-shadow: 0 0 30px -8px var(--lamp);
+}
+
+.MuiDrawer-paper .Mui-selected .MuiListItemIcon-root {
+    color: inherit;
+}
+
+.MuiDrawer-paper .MuiListSubheader-root {
+    font-family: Lamphouse, "Arial Narrow", "Noto Sans", sans-serif;
+    font-size: 1.7rem;
+    line-height: 2;
+    color: var(--ink);
+}
