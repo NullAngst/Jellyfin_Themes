@@ -34,8 +34,6 @@
 
     /* The room */
     --house-rgb: 238 240 243;
-    /* The sign-in page. A shade darker, or a white beam would not show. */
-    --booth-rgb: 201 207 217;
     --ink-rgb: 19 23 30;
     --panel: rgb(255 255 255 / 0.68);
     --panel-solid: #fbfcfd;
@@ -268,7 +266,9 @@ html,
     border-radius: 10px;
 }
 
+/* Jellyfin takes the outline off required fields, so those are named too */
 .emby-input,
+.emby-input:required,
 .emby-textarea,
 .emby-select-withcolor {
     border: 0;
@@ -1963,11 +1963,12 @@ html:not(:has(.displayingBackdropImage)) .itemDetailPage .detailImageContainer .
 }
 
 /* --- Sign in ----------------------------------------------------------------
-   A projector in the corner throws its beam onto the form. Drawn with
-   gradients. If the server's splash screen is on, your own library lights the
-   page behind it. */
-html:has(#loginPage:not(.hide)) {
-    background-color: rgb(var(--booth-rgb)) !important;
+   One box on a plain page. If the server's splash screen is on, the picture
+   fills the page as it is, with no blur or shading over it. */
+html:has(#loginPage:not(.hide)) .backdropImage::after {
+    inset: 0;
+    filter: none;
+    opacity: 1;
 }
 
 #loginPage {
@@ -1989,41 +1990,7 @@ html:has(#loginPage:not(.hide)) {
     padding: 2.6rem 2.8rem 2rem !important;
     border-radius: 14px;
     background: linear-gradient(90deg, color-mix(in srgb, var(--screen-lamp) 24%, var(--panel-solid)), color-mix(in srgb, var(--screen-lamp) 10%, var(--panel-solid)));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--screen-lamp) 34%, transparent);
-}
-
-#loginPage > div::before {
-    content: "";
-    position: absolute;
-    inset: -12rem -13rem;
-    z-index: -1;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--screen-lamp) 40%, transparent) 30%, color-mix(in srgb, var(--screen-lamp) 16%, transparent) 62%, transparent);
-    pointer-events: none;
-}
-
-.layout-desktop #loginPage::before,
-.layout-desktop #loginPage::after {
-    content: "";
-    position: fixed;
-    pointer-events: none;
-}
-
-.layout-desktop #loginPage::before {
-    left: 0;
-    top: 0;
-    width: calc(50% - 17rem);
-    height: 100%;
-    clip-path: polygon(0 11.5%, 0 13.5%, 100% 74%, 100% 27%);
-    background: linear-gradient(90deg, var(--screen-lamp), color-mix(in srgb, var(--screen-lamp) 42%, transparent) 45%, color-mix(in srgb, var(--screen-lamp) 26%, transparent));
-    opacity: 0.45;
-}
-
-.layout-desktop #loginPage::after {
-    left: -10rem;
-    top: calc(12.5% - 10rem);
-    width: 20rem;
-    height: 20rem;
-    background: radial-gradient(circle, var(--screen-lamp) 4%, color-mix(in srgb, var(--screen-lamp) 50%, transparent) 12%, transparent 62%);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--screen-lamp) 34%, transparent), var(--panel-shadow);
 }
 
 #loginPage h1 {

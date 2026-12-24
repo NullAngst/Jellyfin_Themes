@@ -19,7 +19,7 @@ Last checked: not yet
 4. Open a movie, a season and an album. Compare them to the pictures in `screenshots`.
 5. Play a video and move the mouse. The controls should be in a rounded bar at the bottom.
 6. Play a song. The bar at the bottom should float above the page.
-7. Sign out and look at the sign-in page. The beam should reach the form.
+7. Sign out and look at the sign-in page. If the splash screen image is on, it should fill the page and be sharp.
 8. Do steps 2 to 4 again on a phone.
 9. Check that the themes match the source: `bash build.sh -c`. It should print "matches src" twice.
 10. Change the "Last checked" date at the top.

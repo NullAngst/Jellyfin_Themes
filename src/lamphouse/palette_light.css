@@ -34,8 +34,6 @@
 
     /* The room */
     --house-rgb: 238 240 243;
-    /* The sign-in page. A shade darker, or a white beam would not show. */
-    --booth-rgb: 201 207 217;
     --ink-rgb: 19 23 30;
     --panel: rgb(255 255 255 / 0.68);
     --panel-solid: #fbfcfd;

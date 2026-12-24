@@ -38,7 +38,9 @@
     border-radius: 10px;
 }
 
+/* Jellyfin takes the outline off required fields, so those are named too */
 .emby-input,
+.emby-input:required,
 .emby-textarea,
 .emby-select-withcolor {
     border: 0;
