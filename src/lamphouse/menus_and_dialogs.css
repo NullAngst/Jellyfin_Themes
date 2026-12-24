@@ -1,0 +1,123 @@
+/* --- Menus, dialogs and notices -------------------------------------------- */
+.MuiPopover-paper,
+.MuiMenu-paper,
+.MuiDialog-paper,
+.dialog,
+.actionSheet {
+    border-radius: 14px !important;
+    background: var(--panel-solid);
+    background-image: none;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line), 0 24px 70px rgb(0 0 0 / 0.42);
+}
+
+.dialog-fullscreen,
+.dialog-fixedSize,
+.actionsheet-fullscreen {
+    border-radius: 0 !important;
+}
+
+/* Big dialogs fill the window on small screens and float on large ones */
+@media (min-width: 80em) and (min-height: 45em) {
+    .dialog-fixedSize {
+        border-radius: 14px !important;
+    }
+}
+
+.MuiBackdrop-root:not(.MuiBackdrop-invisible) {
+    background: rgb(4 5 7 / var(--dimmed));
+}
+
+/* This one gets its transparency from Jellyfin */
+.dialogBackdrop {
+    background: rgb(4 5 7);
+}
+
+.MuiMenu-list {
+    padding: 0.55rem;
+}
+
+.MuiMenuItem-root,
+.actionSheetMenuItem {
+    min-height: 2.95rem;
+    padding-left: 0.95rem;
+    padding-right: 0.95rem;
+    border-radius: 9px;
+    font-size: 0.98rem;
+    color: var(--ink);
+}
+
+.MuiMenuItem-root:hover,
+.actionSheetMenuItem:hover {
+    background: var(--fill);
+}
+
+.MuiMenuItem-root.Mui-selected,
+.MuiMenuItem-root.Mui-selected:hover,
+.MuiMenuItem-root.Mui-selected.Mui-focusVisible {
+    background: var(--lamp);
+    color: var(--on-lamp);
+    font-weight: 700;
+    box-shadow: 0 0 30px -8px var(--lamp);
+}
+
+.MuiMenuItem-root.Mui-selected .MuiListItemIcon-root {
+    color: inherit;
+}
+
+.actionSheetContent {
+    padding: 0.55rem !important;
+}
+
+.actionSheetMenuItem .listItemBodyText {
+    font-weight: 400 !important;
+}
+
+.actionSheetTitle {
+    font-size: 1.7rem;
+}
+
+/* Filter panel */
+.MuiPopover-paper .MuiAccordion-root {
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+}
+
+.MuiPopover-paper .MuiAccordion-root::before {
+    background: var(--line);
+}
+
+.MuiPopover-paper .MuiAccordionSummary-root {
+    font-weight: 700;
+}
+
+.formDialogHeader:not(.formDialogHeader-clear),
+.formDialogFooter:not(.formDialogFooter-clear) {
+    background: none;
+}
+
+.formDialogHeaderTitle {
+    font-size: 2rem;
+}
+
+.toast {
+    border-radius: 12px;
+    background: var(--panel-solid);
+    color: var(--ink);
+    font-size: 1rem;
+    box-shadow: inset 0 0 0 1px var(--line), var(--panel-shadow);
+}
+
+/* Error and warning boxes */
+.MuiAlert-root {
+    border-radius: 12px;
+    background: var(--panel-solid);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.MuiAlert-root pre {
+    background: var(--fill);
+    color: var(--ink);
+}

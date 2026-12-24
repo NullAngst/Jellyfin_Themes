@@ -1,0 +1,160 @@
+/* --- Video player ----------------------------------------------------------
+   Always dark, in both versions, since it sits on top of a film. */
+.videoOsdBottom,
+.osdHeader {
+    --ink: #eef0f3;
+    --ink-dim: rgb(238 240 243 / 0.78);
+    --panel: rgb(13 15 19 / 0.66);
+    --fill: rgb(255 255 255 / 0.14);
+    --fill-hover: rgb(255 255 255 / 0.22);
+    --line: rgb(255 255 255 / 0.12);
+    color: var(--ink);
+}
+
+.videoOsdBottom {
+    padding-bottom: 2.2rem;
+    background: linear-gradient(transparent, rgb(4 6 9 / 0.6));
+}
+
+.skinHeader-withBackground.osdHeader {
+    background: linear-gradient(rgb(4 6 9 / 0.72), transparent);
+}
+
+.osdHeader .MuiTypography-root {
+    font-size: 2.1rem;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+}
+
+.osdHeader .MuiIconButton-root {
+    border-radius: 10px;
+    color: var(--ink);
+}
+
+.osdControls {
+    flex: 0 1 62rem;
+    min-width: 0;
+    margin: 0 1rem;
+    padding: 1rem 1.2rem 0.6rem;
+    border-radius: 16px;
+    background: var(--panel);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px var(--line), 0 14px 44px rgb(0 0 0 / 0.42);
+}
+
+.osdTextContainer {
+    font-weight: 700;
+}
+
+.osdTimeText {
+    color: var(--ink-dim);
+}
+
+.osdControls .paper-icon-button-light {
+    margin: 0;
+    border-radius: 10px;
+    color: var(--ink);
+}
+
+.osdControls .paper-icon-button-light:hover:not(:disabled) {
+    background: var(--fill-hover);
+    color: var(--ink);
+}
+
+.osdControls .btnPause,
+.osdControls .btnPause:hover:not(:disabled) {
+    margin: 0 0.3rem;
+    background: var(--screen-lamp);
+    color: #0a0c11;
+}
+
+.osdControls .ratingbutton-icon-withrating,
+.osdControls .buttonActive {
+    color: var(--screen-lamp) !important;
+}
+
+/* Sliders, here and in the music bar */
+.mdl-slider-background-flex {
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 6px;
+    background: rgb(var(--ink-rgb) / 0.22);
+}
+
+.videoOsdBottom .mdl-slider-background-flex {
+    background: rgb(255 255 255 / 0.24);
+}
+
+.mdl-slider-background-upper {
+    background: rgb(var(--ink-rgb) / 0.24);
+}
+
+.videoOsdBottom .mdl-slider-background-upper {
+    background: rgb(255 255 255 / 0.26);
+}
+
+.mdl-slider-background-lower {
+    background-color: var(--lamp);
+}
+
+.videoOsdBottom .mdl-slider-background-lower {
+    background-color: var(--screen-lamp);
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    width: 0.5rem;
+    height: 1.3rem;
+    border-radius: 4px;
+    background: var(--lamp);
+    box-shadow: 0 0 18px 2px var(--lamp);
+}
+
+.mdl-slider::-moz-range-thumb {
+    width: 0.5rem;
+    height: 1.3rem;
+    border-radius: 4px;
+    background: var(--lamp);
+    box-shadow: 0 0 18px 2px var(--lamp);
+}
+
+.videoOsdBottom .mdl-slider::-webkit-slider-thumb {
+    background: var(--screen-lamp);
+    box-shadow: 0 0 18px 2px var(--screen-lamp);
+}
+
+.videoOsdBottom .mdl-slider::-moz-range-thumb {
+    background: var(--screen-lamp);
+    box-shadow: 0 0 18px 2px var(--screen-lamp);
+}
+
+.sliderMarker {
+    height: 6px;
+    transform: none;
+    top: calc(50% - 3px);
+}
+
+.sliderMarker.watched,
+.sliderMarker.unwatched {
+    background-color: rgb(8 9 11 / 0.8);
+}
+
+/* Preview while scrubbing */
+.sliderBubble {
+    overflow: hidden;
+    border-radius: 9px;
+    background: #14171c;
+    color: #eef0f3;
+    font-weight: 700;
+}
+
+.videoOsdBottom .sliderBubble {
+    box-shadow: 0 0 0 2px var(--screen-lamp), 0 0 44px -6px var(--screen-lamp);
+}
+
+.chapterThumbContainer {
+    box-shadow: none;
+}
+
+.upNextContainer {
+    border-radius: 16px;
+}

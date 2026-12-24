@@ -1,0 +1,19 @@
+name: Check themes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Themes match src and load nothing from outside
+        run: bash build.sh -c
+      - name: Lint the build script
+        run: shellcheck build.sh

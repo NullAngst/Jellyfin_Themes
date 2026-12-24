@@ -1,0 +1,48 @@
+/* --- My Media tiles --------------------------------------------------------
+   Jellyfin prints the library's name into its picture. Blurring the picture
+   turns it into plain color and leaves room for a name you can read. */
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardScalable {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardPadder {
+    padding-bottom: 38%;
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardImageContainer {
+    filter: var(--tile-filter);
+    transform: scale(1.7);
+    transition: filter 0.3s;
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]):hover .cardImageContainer {
+    filter: var(--tile-filter-hover);
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardImageContainer::before {
+    display: none;
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardBox {
+    position: relative;
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardText {
+    position: absolute;
+    left: 1.1rem;
+    right: 1.1rem;
+    bottom: 0.85rem;
+    padding: 0;
+    font-family: Lamphouse, "Arial Narrow", "Noto Sans", sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 1px 14px rgb(0 0 0 / 0.6);
+    pointer-events: none;
+}
+
+.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardOverlayContainer {
+    background: none;
+}

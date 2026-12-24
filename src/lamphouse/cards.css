@@ -1,0 +1,157 @@
+/* --- Cards ----------------------------------------------------------------- */
+.cardTextCentered,
+.cardTextCentered > .textActionButton {
+    text-align: start !important;
+}
+
+.cardText {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.cardText-first {
+    padding-top: 0.6rem;
+    font-weight: 700;
+}
+
+.cardText-secondary {
+    color: var(--ink-dim);
+    font-size: 0.88rem;
+}
+
+.cardContent-shadow,
+.cardBox:not(.visualCardBox) .cardPadder {
+    box-shadow: none;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder {
+    background-color: var(--fill);
+}
+
+/* Progress: a strip of lamp light along the bottom edge */
+.itemProgressBar {
+    height: 5px;
+    background: rgb(0 0 0 / 0.6);
+    border-radius: 0 0 8px 8px;
+}
+
+.itemProgressBarForeground {
+    background: var(--screen-lamp);
+    border-end-start-radius: 8px;
+    box-shadow: 0 0 16px 1px var(--screen-lamp);
+}
+
+.itemLinearProgress {
+    height: 5px;
+    border-radius: 0 0 8px 8px;
+    background-color: rgb(0 0 0 / 0.6);
+}
+
+.itemLinearProgress .MuiLinearProgress-bar {
+    background-color: var(--screen-lamp);
+}
+
+/* Badges sit on artwork, so they use the lamp for light surfaces */
+.cardIndicators {
+    top: 0.5rem;
+    inset-inline-end: 0.5rem !important;
+}
+
+.indicator {
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.playedIndicator {
+    background: var(--screen-lamp);
+    color: #0a0c11;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.playedIndicator > svg {
+    fill: #0a0c11;
+}
+
+.countIndicator,
+.mediaSourceIndicator {
+    width: auto;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.45rem;
+    border-radius: 7px;
+    background: rgb(8 9 11 / 0.8);
+    color: #eef0f3;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.indicatorIcon {
+    font-size: 1.15rem;
+}
+
+/* Hover buttons */
+.cardOverlayContainer {
+    background: linear-gradient(transparent 45%, rgb(4 5 7 / 0.82));
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary,
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    width: 3.7rem;
+    height: 3.7rem;
+    margin: -1.85rem 0 0 -1.85rem;
+    border-radius: 14px;
+    background: var(--screen-lamp);
+    color: #0a0c11;
+    box-shadow: 0 0 40px -4px var(--screen-lamp);
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    transform: scale(1.08);
+}
+
+.cardOverlayFab-primary > .cardOverlayButtonIcon {
+    font-size: 2.2rem !important;
+}
+
+.cardOverlayButton-br > .cardOverlayButton {
+    border-radius: 9px;
+    color: #fff;
+}
+
+.cardOverlayButton-br > .cardOverlayButton:hover {
+    background: rgb(255 255 255 / 0.2);
+    color: #fff;
+}
+
+/* A marked heart or tick shows in the lamp color, not red */
+.ratingbutton-icon-withrating,
+.playstatebutton-icon-played {
+    color: var(--lamp);
+}
+
+.cardOverlayContainer .ratingbutton-icon-withrating,
+.cardOverlayContainer .playstatebutton-icon-played {
+    color: var(--screen-lamp);
+}
+
+/* Selecting several at once */
+.itemSelectionPanel {
+    border-color: transparent;
+    border-radius: 8px;
+    background-color: rgb(var(--house-rgb) / 0.42);
+}
+
+.itemSelectionPanel:has(input:checked) {
+    border-color: var(--lamp);
+    box-shadow: 0 0 0 1px var(--lamp);
+    background-color: transparent;
+}
+
+/* Icons on cards without a picture. Those cards are always blue. */
+.defaultCardBackground .cardImageIcon {
+    color: rgb(255 255 255 / 0.92);
+}

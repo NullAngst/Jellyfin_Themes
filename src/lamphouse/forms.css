@@ -1,0 +1,137 @@
+/* --- Buttons and form fields ------------------------------------------------ */
+.raised,
+.button-submit,
+.button-delete,
+.MuiButton-contained {
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.raised {
+    background: var(--fill);
+    color: var(--ink);
+}
+
+.raised:hover {
+    background: var(--fill-hover);
+}
+
+.button-submit {
+    background: var(--lamp);
+    color: var(--on-lamp);
+    box-shadow: 0 0 34px -8px var(--lamp);
+}
+
+.button-submit:hover,
+.button-submit:focus {
+    background: var(--lamp-hover);
+    color: var(--on-lamp);
+}
+
+.button-delete {
+    background: var(--danger);
+    color: var(--on-danger);
+}
+
+.paper-icon-button-light {
+    border-radius: 10px;
+}
+
+.emby-input,
+.emby-textarea,
+.emby-select-withcolor {
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--well);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    color: var(--ink);
+}
+
+.emby-input {
+    padding: 0.7rem 0.9rem;
+}
+
+.emby-select-withcolor {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    padding-inline-start: 0.9rem;
+}
+
+.emby-select-withcolor > option {
+    background: var(--panel-solid);
+    color: var(--ink);
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus {
+    box-shadow: inset 0 0 0 2px var(--lamp), 0 0 30px -6px var(--lamp);
+}
+
+.detailTrackSelect,
+.detailTrackSelect:focus {
+    box-shadow: none;
+}
+
+.inputLabel,
+.selectLabel,
+.textareaLabel {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.checkboxOutline {
+    border-width: 1.5px;
+    border-color: var(--line-strong);
+    border-radius: 6px;
+    background-color: var(--well);
+}
+
+.emby-checkbox:checked + span + .checkboxOutline {
+    border-color: var(--lamp);
+    background-color: var(--lamp);
+    box-shadow: 0 0 20px -4px var(--lamp);
+}
+
+.checkboxIcon {
+    color: var(--on-lamp);
+}
+
+.MuiCheckbox-root {
+    color: var(--line-strong);
+}
+
+.MuiFilledInput-root {
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.MuiFilledInput-root::before,
+.MuiFilledInput-root::after {
+    border: 0 !important;
+}
+
+.MuiFilledInput-root.Mui-focused {
+    box-shadow: inset 0 0 0 2px var(--lamp);
+}
+
+.textareaLabel {
+    color: var(--ink);
+}
+
+.fieldDescription {
+    color: var(--ink-dim);
+}
+
+/* Settings pages list their sections as plain rows */
+.listItem-border.emby-button {
+    border-radius: 10px;
+}
+
+.verticalSection .paperList,
+.paperList {
+    background: var(--fill);
+    border-radius: 12px;
+}

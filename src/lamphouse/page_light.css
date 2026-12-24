@@ -1,0 +1,182 @@
+/* --- Page light -----------------------------------------------------------
+   The page takes its color from artwork that is already loaded: the banner on
+   a details page, or the first poster of Continue Watching on Home. A blurred
+   copy comes from "background-image: inherit", so nothing extra downloads. */
+.backgroundContainer,
+.backgroundContainer.withBackdrop {
+    background: none;
+    opacity: 1;
+}
+
+.noBackdropTransparency .detailPageWrapperContainer {
+    background: none;
+}
+
+/* Jellyfin pins the banner to the window. Letting it scroll keeps it from
+   sitting sharp behind the cast and the rows further down. */
+.backdropContainer {
+    position: absolute;
+    contain: none;
+}
+
+.backdropImage {
+    contain: none;
+    /* The picture itself is hidden. The two copies below replace it. */
+    background-size: 0 0;
+}
+
+.backdropImage:not(.displayingBackdropImage) {
+    display: none;
+}
+
+.backdropImage::before,
+.backdropImage::after {
+    content: "";
+    position: fixed;
+    inset: -8%;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+}
+
+.backdropImage::after {
+    filter: var(--light-filter);
+    opacity: calc(var(--light-strength) * 0.62);
+}
+
+/* The sharp copy is only for details pages. It is shorter on seasons and
+   albums, where a list follows right under the title. */
+.backdropImage::before {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-position: center 30%;
+    -webkit-mask-image: linear-gradient(#000 52%, rgb(0 0 0 / 0.45) 76%, transparent);
+    mask-image: linear-gradient(#000 52%, rgb(0 0 0 / 0.45) 76%, transparent);
+}
+
+.layout-desktop:has(.itemDetailPage:not(.hide)) .backdropImage::before {
+    display: block;
+}
+
+html:has(.itemDetailPage:not(.hide) #listChildrenCollapsible:not(.hide) .vertical-list) .backdropContainer {
+    height: 64vh;
+}
+
+/* Darkens the corner where the title sits, so it reads on any picture. In the
+   light version the same rule brightens it. */
+.layout-desktop:has(.itemDetailPage:not(.hide)) .backdropContainer:has(.displayingBackdropImage)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(118% 66% at 0% 100%, rgb(var(--house-rgb) / 0.94) 38%, rgb(var(--house-rgb) / 0.78) 54%, rgb(var(--house-rgb) / 0.4) 70%, rgb(var(--house-rgb) / 0.1) 84%, transparent 92%),
+        linear-gradient(rgb(var(--house-rgb) / var(--banner-top)), rgb(var(--house-rgb) / calc(var(--banner-top) * 0.68)) 9%, transparent 22%);
+    -webkit-mask-image: linear-gradient(#000 66%, transparent);
+    mask-image: linear-gradient(#000 66%, transparent);
+}
+
+/* On those shorter pages the title sits higher, so the shade comes from the
+   left instead of the corner. */
+.layout-desktop:has(.itemDetailPage:not(.hide) #listChildrenCollapsible:not(.hide) .vertical-list) .backdropContainer:has(.displayingBackdropImage)::after {
+    background:
+        linear-gradient(90deg, rgb(var(--house-rgb) / var(--banner-side)) 22%, rgb(var(--house-rgb) / calc(var(--banner-side) * 0.8)) 48%, transparent 88%),
+        linear-gradient(rgb(var(--house-rgb) / var(--banner-top)), rgb(var(--house-rgb) / calc(var(--banner-top) * 0.68)) 9%, transparent 22%);
+}
+
+/* No banner, as with music, people or the banner setting turned off: the
+   poster lights the page instead. */
+.itemDetailPage {
+    isolation: isolate;
+}
+
+html:not(:has(.displayingBackdropImage)) .itemDetailPage .detailImageContainer .cardImageContainer::after {
+    content: "";
+    position: fixed;
+    inset: -8%;
+    z-index: -2;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    filter: var(--light-filter);
+    opacity: var(--light-strength);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+}
+
+/* Home. Continue Watching is the row that tracks playback under a plain title.
+   Next Up tracks it too, under a title that is a link, and only counts when
+   there is nothing to continue. */
+.homePage .verticalSection {
+    position: relative;
+    z-index: 1;
+}
+
+.homePage .verticalSection:has(> .sectionTitle ~ .emby-scroller > [data-monitor*="videoplayback"]),
+.homePage .verticalSection:has(> .sectionTitleContainer ~ .emby-scroller > [data-monitor*="videoplayback"]) {
+    z-index: 0;
+}
+
+.homePage .verticalSection:not(.hide) > .sectionTitle ~ .emby-scroller > [data-monitor*="videoplayback"] > .card:first-child .cardImageContainer::after,
+.homePage .verticalSection:not(.hide) > .sectionTitle ~ .emby-scroller > [data-monitor*="videoplayback"]:has(> .card:nth-child(5)) > .card:first-child:has([data-src]) ~ .card:nth-child(n + 2):has([style*="url("]):not(.card:has([style*="url("]) ~ .card) .cardImageContainer::after,
+.homePage .sections:not(:has(.verticalSection:not(.hide) > .sectionTitle ~ .emby-scroller > [data-monitor*="videoplayback"])) .verticalSection:not(.hide) > .sectionTitleContainer ~ .emby-scroller > [data-monitor*="videoplayback"] > .card:first-child .cardImageContainer::after,
+.homePage .sections:not(:has(.verticalSection:not(.hide) > .sectionTitle ~ .emby-scroller > [data-monitor*="videoplayback"])) .verticalSection:not(.hide) > .sectionTitleContainer ~ .emby-scroller > [data-monitor*="videoplayback"]:has(> .card:nth-child(5)) > .card:first-child:has([data-src]) ~ .card:nth-child(n + 2):has([style*="url("]):not(.card:has([style*="url("]) ~ .card) .cardImageContainer::after {
+    content: "";
+    position: absolute;
+    left: -12vw;
+    top: -46rem;
+    /* Ends just inside the window. Any wider and the row would count it as
+       more posters and scroll into nothing. */
+    width: 105vw;
+    height: 112rem;
+    z-index: -2;
+    background-image: inherit;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0;
+    filter: var(--light-filter);
+    opacity: var(--light-strength);
+    pointer-events: none;
+    /* Fades down the page and toward the right */
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 48%, transparent), linear-gradient(90deg, #000 58%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(transparent, #000 16%, #000 48%, transparent), linear-gradient(90deg, #000 58%, transparent);
+    mask-composite: intersect;
+    animation: lamp_up 0.5s ease-out;
+}
+
+@keyframes lamp_up {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Jellyfin drops a picture once it is half a window away. When that happens to
+   the first poster, the first one still loaded takes over the light, and it
+   needs the extra width because it sits off to the left. */
+.homePage .emby-scroller > [data-monitor*="videoplayback"]:has(> .card:nth-child(5)) > .card:first-child:has([data-src]) ~ .card:nth-child(n + 2):has([style*="url("]):not(.card:has([style*="url("]) ~ .card) .cardImageContainer::after {
+    width: 158vw !important;
+}
+
+/* As the first row on the page it can start right at the top */
+.homePage .verticalSection:first-child > .sectionTitle ~ .emby-scroller > [data-monitor*="videoplayback"] > .card .cardImageContainer::after {
+    top: -18rem !important;
+    height: 78rem !important;
+    -webkit-mask-image: linear-gradient(#000 34%, transparent), linear-gradient(90deg, #000 58%, transparent) !important;
+    mask-image: linear-gradient(#000 34%, transparent), linear-gradient(90deg, #000 58%, transparent) !important;
+}
+
+/* Touch screens scroll the row itself, which would crop the light to the row.
+   Pinning it to the window gets it out. */
+.layout-mobile .homePage .verticalSection > * ~ .emby-scroller > [data-monitor*="videoplayback"] > .card .cardImageContainer::after {
+    position: fixed !important;
+    left: -20vw !important;
+    top: -6vh !important;
+    width: 140vw !important;
+    height: 90vh !important;
+}

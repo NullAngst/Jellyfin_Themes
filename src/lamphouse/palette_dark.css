@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Lamphouse Dark
+   A dark room lit by your own artwork.
+
+   LAMP COLOR
+   The lamp is the one accent color: progress bars, the Play button, whatever
+   is selected. To change it, edit the --lamp-rgb line below. Pick one of:
+
+     var(--xenon)     cool white
+     var(--tungsten)  warm amber
+     var(--mercury)   pale green
+     var(--neon)      orange red
+
+   Or put in your own red, green and blue numbers, like: 200 160 255
+   ========================================================================== */
+:root,
+:root[data-theme] {
+    --xenon: 228 236 255;
+    --tungsten: 255 195 122;
+    --mercury: 143 232 207;
+    --neon: 255 132 102;
+
+    --lamp-rgb: var(--xenon);
+    --on-lamp: #0a0c11;
+    --lamp-hover: color-mix(in srgb, rgb(var(--lamp-rgb)) 84%, #000);
+    /* The lamp as seen on top of a video. Same as the lamp here. */
+    --screen-lamp: rgb(var(--lamp-rgb));
+
+    /* The room */
+    --house-rgb: 8 9 11;
+    /* The sign-in page, where the projector is the only light */
+    --booth-rgb: 8 9 11;
+    --ink-rgb: 238 240 243;
+    --panel: rgb(13 15 19 / 0.66);
+    --panel-solid: #14171c;
+    --fill: rgb(255 255 255 / 0.10);
+    --fill-hover: rgb(255 255 255 / 0.18);
+    --well: rgb(4 5 7 / 0.52);
+    --line: rgb(255 255 255 / 0.11);
+    --line-strong: rgb(255 255 255 / 0.34);
+    --danger: #ff7b6b;
+    --on-danger: #1a0604;
+    --panel-shadow: 0 14px 44px rgb(0 0 0 / 0.42);
+
+    /* How the artwork lights the room */
+    --light-filter: blur(64px) saturate(1.35);
+    --light-strength: 0.52;
+    --glow-filter: blur(30px) saturate(1.9) brightness(1.25);
+    --glow-strength: 0.95;
+    --tile-filter: blur(20px) saturate(1.6) brightness(0.95);
+    --tile-filter-hover: blur(20px) saturate(1.7) brightness(1.25);
+    --row-filter: blur(46px) saturate(1.6) brightness(0.62);
+    /* How strongly the banner is shaded behind the bar and behind the title */
+    --banner-top: 0.72;
+    --banner-side: 0.6;
+    --dimmed: 0.6;
+
+    color-scheme: dark;
+}

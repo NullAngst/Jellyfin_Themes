@@ -1,0 +1,82 @@
+/* --- Jellyfin's own variables ---------------------------------------------
+   Jellyfin 12 colors most of its interface from --jf variables, so pointing
+   them at the palette covers every menu and form this theme never names.
+   :root[data-theme] beats the built-in themes, whichever one is selected. */
+:root[data-theme] {
+    --lamp: rgb(var(--lamp-rgb));
+    --house: rgb(var(--house-rgb));
+    --ink: rgb(var(--ink-rgb));
+    --ink-dim: rgb(var(--ink-rgb) / 0.76);
+
+    --jf-palette-primary-main: var(--lamp);
+    --jf-palette-primary-mainChannel: var(--lamp-rgb);
+    --jf-palette-primary-light: var(--lamp);
+    --jf-palette-primary-dark: var(--lamp-hover);
+    --jf-palette-primary-contrastText: var(--on-lamp);
+    --jf-palette-secondary-main: var(--lamp);
+    --jf-palette-secondary-mainChannel: var(--lamp-rgb);
+    --jf-palette-secondary-dark: var(--lamp-hover);
+    --jf-palette-secondary-contrastText: var(--on-lamp);
+    --jf-palette-error-light: var(--danger);
+    --jf-palette-error-main: var(--danger);
+    --jf-palette-error-contrastText: var(--on-danger);
+
+    --jf-palette-background-default: var(--house);
+    --jf-palette-background-defaultChannel: var(--house-rgb);
+    --jf-palette-background-defaultImage: none;
+    --jf-palette-background-paper: var(--panel-solid);
+    --jf-palette-text-primary: var(--ink);
+    --jf-palette-text-primaryChannel: var(--ink-rgb);
+    --jf-palette-text-secondary: var(--ink-dim);
+    --jf-palette-text-secondaryChannel: var(--ink-rgb);
+    --jf-palette-divider: var(--line);
+    --jf-palette-action-active: var(--ink-dim);
+    --jf-palette-action-activeChannel: var(--ink-rgb);
+    --jf-palette-action-hover: var(--fill);
+    --jf-palette-action-focus: var(--fill-hover);
+    --jf-palette-action-selected: var(--fill-hover);
+
+    --jf-palette-AppBar-defaultBg: transparent;
+    --jf-palette-AppBar-darkBg: transparent;
+    --jf-palette-AppBar-transparentBg: transparent;
+    --jf-palette-AppBar-gradient: none;
+    --jf-palette-Button-inheritContainedBg: var(--fill);
+    --jf-palette-Button-inheritContainedHoverBg: var(--fill-hover);
+    --jf-palette-FilledInput-bg: var(--well);
+    --jf-palette-FilledInput-hoverBg: var(--fill);
+    --jf-palette-FilledInput-borderColor: var(--line-strong);
+    --jf-palette-SnackbarContent-bg: var(--panel-solid);
+    --jf-palette-SnackbarContent-color: var(--ink);
+
+    --jf-card-borderRadius: 8px;
+    --jf-shape-borderRadius: 10px;
+}
+
+html,
+.skinHeader {
+    color: var(--ink);
+}
+
+* {
+    scrollbar-color: rgb(var(--ink-rgb) / 0.32) transparent;
+}
+
+:focus-visible {
+    outline: 2px solid var(--lamp);
+    outline-offset: 3px;
+}
+
+/* The spinner is drawn in four fixed colors otherwise */
+.mdl-spinner__circle {
+    border-color: var(--lamp) !important;
+    border-bottom-color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .cardImageContainer::before,
+    .listItemImage::before,
+    .cardOverlayContainer * {
+        transition: none !important;
+    }
+}
