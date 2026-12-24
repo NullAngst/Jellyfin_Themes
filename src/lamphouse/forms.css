@@ -17,6 +17,14 @@
     background: var(--fill-hover);
 }
 
+/* Whichever button has the focus is lamp colored, so its label has to change */
+.raised:focus,
+.fab:focus,
+.emby-button.show-focus:focus {
+    background: var(--lamp);
+    color: var(--on-lamp);
+}
+
 .button-submit {
     background: var(--lamp);
     color: var(--on-lamp);
@@ -29,7 +37,8 @@
     color: var(--on-lamp);
 }
 
-.button-delete {
+.button-delete,
+.button-delete:focus {
     background: var(--danger);
     color: var(--on-danger);
 }

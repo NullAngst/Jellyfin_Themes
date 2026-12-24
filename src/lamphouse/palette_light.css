@@ -51,8 +51,6 @@
     --light-strength: 0.4;
     --glow-filter: blur(26px) saturate(1.8);
     --glow-strength: 0.7;
-    --tile-filter: blur(20px) saturate(1.5) brightness(0.9);
-    --tile-filter-hover: blur(20px) saturate(1.7) brightness(1.12);
     --row-filter: blur(46px) saturate(1.6) brightness(1.5) opacity(0.32);
     /* How strongly the banner is shaded behind the bar and behind the title */
     --banner-top: 0.92;

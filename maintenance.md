@@ -14,7 +14,7 @@ Last checked: not yet
 ## Every couple of months
 
 1. Update Jellyfin to the latest version.
-2. Open the home page and scroll the Continue Watching row. The color behind it should follow the first poster.
+2. Open the home page. The library covers in My Media should be sharp with the name on top. Scroll the Continue Watching row, and the color behind it should follow the first poster.
 3. Open a library, point at a poster, and open the filter menu. The poster should glow and the rest should dim.
 4. Open a movie, a season and an album. Compare them to the pictures in `screenshots`.
 5. Play a video and move the mouse. The controls should be in a rounded bar at the bottom.
