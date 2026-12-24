@@ -91,6 +91,8 @@ Everything in `Themes` is put together from the files in `src`, so change those 
 * [CHANGELOG.md](CHANGELOG.md): what changed in each update
 * [maintenance.md](maintenance.md): what to check every couple of months
 
-## Font
+## License
 
-The headings use Sofia Sans Extra Condensed, which is built into the CSS so nothing gets downloaded. It's under the SIL Open Font License. The full text is in [src/fonts/OFL.txt](src/fonts/OFL.txt).
+MIT. The full text is in [LICENSE](LICENSE).
+
+The heading font is the exception. It's Sofia Sans Extra Condensed, built into the CSS so nothing gets downloaded, and it stays under the SIL Open Font License. The full text is in [src/fonts/OFL.txt](src/fonts/OFL.txt).
