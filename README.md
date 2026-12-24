@@ -68,7 +68,7 @@ You can also put in your own red, green and blue numbers, like `--lamp-rgb: 200 
 
 * Display > Details Banner: on by default. Turn it off and the poster lights the page instead.
 * Display > Backdrops: off by default. Turn it on and library pages get lit too.
-* Dashboard > Branding > "Enable the splash screen image": your library lights the sign-in page.
+* Dashboard > Branding > "Enable the splash screen image": the picture fills the sign-in page, sharp and unshaded. You can upload your own there. With it off, the page is plain.
 
 If the blur is slow on an old machine, find `--light-strength` near the top and set it to 0. That turns the page light off.
 

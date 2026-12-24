@@ -32,8 +32,6 @@
 
     /* The room */
     --house-rgb: 8 9 11;
-    /* The sign-in page, where the projector is the only light */
-    --booth-rgb: 8 9 11;
     --ink-rgb: 238 240 243;
     --panel: rgb(13 15 19 / 0.66);
     --panel-solid: #14171c;

@@ -2,6 +2,14 @@
 
 Format: [Better Changelogs](https://github.com/NullAngst/Better_Changelogs)
 
+## 2026.12.24 - Sign-in page shows your wallpaper
+
+* Changed the sign-in page to show the splash screen image sharp, with no blur over it.
+* Removed the spotlight from the sign-in page.
+* Fixed the User field, and other required fields, losing their outline when you click away.
+
+Why: The blur hid custom wallpapers, and the spotlight covered what was left.
+
 ## 2026.12.24 - Lamphouse, dark and light
 
 * Added Lamphouse Dark and Lamphouse Light, for Jellyfin 12.
