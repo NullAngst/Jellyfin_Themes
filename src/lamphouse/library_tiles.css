@@ -1,29 +1,5 @@
 /* --- My Media tiles --------------------------------------------------------
-   Jellyfin prints the library's name into its picture. Blurring the picture
-   turns it into plain color and leaves room for a name you can read. */
-.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardScalable {
-    overflow: hidden;
-    border-radius: 10px;
-}
-
-.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardPadder {
-    padding-bottom: 38%;
-}
-
-.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardImageContainer {
-    filter: var(--tile-filter);
-    transform: scale(1.7);
-    transition: filter 0.3s;
-}
-
-.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]):hover .cardImageContainer {
-    filter: var(--tile-filter-hover);
-}
-
-.homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardImageContainer::before {
-    display: none;
-}
-
+   The library's picture as it is, whole and sharp, with the name on top. */
 .homePage .card:is([data-type="CollectionFolder"], [data-type="UserView"]) .cardBox {
     position: relative;
 }
@@ -39,7 +15,7 @@
     font-weight: 700;
     line-height: 1;
     color: #fff;
-    text-shadow: 0 1px 14px rgb(0 0 0 / 0.6);
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.7), 0 0 12px rgb(0 0 0 / 0.65), 0 0 28px rgb(0 0 0 / 0.65);
     pointer-events: none;
 }
 

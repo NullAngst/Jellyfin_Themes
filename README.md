@@ -14,7 +14,7 @@ A dark room lit by your own artwork. The page takes its color from what you're w
 | ![Library with one poster glowing, dark](screenshots/dark_library.jpg) | ![Library with one poster glowing, light](screenshots/light_library.jpg) |
 | ![Sign-in page, dark](screenshots/dark_sign_in.jpg) | ![Sign-in page, light](screenshots/light_sign_in.jpg) |
 
-The titles and artwork in the screenshots are made up.
+The titles and artwork in the screenshots are made up. The four library covers come with the theme, see [Library covers](#library-covers).
 
 * [Themes/lamphouse_dark.css](Themes/lamphouse_dark.css)
 * [Themes/lamphouse_light.css](Themes/lamphouse_light.css)
@@ -44,6 +44,27 @@ I use the dark version on the whole server, so in my case this is how one person
 3. Turn on "Disable server-provided custom CSS code", since two themes at once will fight.
 4. Paste the theme into "Custom CSS code".
 5. Click Save, then reload the page.
+
+## Library covers
+
+The `Art` folder has covers for the My Media row on the home page. They have no words on them, since the theme puts your library's own name on top.
+
+| Movies | Music |
+| --- | --- |
+| ![Film strips lit from behind](Art/movies.jpg) | ![A needle on a record](Art/music.jpg) |
+
+| Playlists | TV Shows |
+| --- | --- |
+| ![A shelf of colored sleeves with one pulled out](Art/playlists.jpg) | ![A remote control in front of a TV](Art/tv_shows.jpg) |
+
+You need an admin account to change a cover.
+
+1. Download the picture you want from the [Art](Art) folder.
+2. On the home page, point at the library, click the three dots and pick "Edit images".
+3. Click the + button next to "Images".
+4. Drop the picture in, leave "Image type" on Primary, and click Upload.
+
+You can use your own pictures too. 1920x1080 works well. Pick ones without words on them, or you'll see the name twice. The covers Jellyfin makes by itself have the name printed on them, so those show it twice until you swap them.
 
 ## Change the lamp color
 
@@ -93,6 +114,6 @@ Everything in `Themes` is put together from the files in `src`, so change those 
 
 ## License
 
-MIT. The full text is in [LICENSE](LICENSE).
+MIT, for the theme and the covers in `Art`. The full text is in [LICENSE](LICENSE).
 
 The heading font is the exception. It's Sofia Sans Extra Condensed, built into the CSS so nothing gets downloaded, and it stays under the SIL Open Font License. The full text is in [src/fonts/OFL.txt](src/fonts/OFL.txt).
